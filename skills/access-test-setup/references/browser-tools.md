@@ -27,8 +27,21 @@ For a local Node-based Playwright runtime, install missing dependencies only wit
 mkdir -p ~/.cache/access-test/playwright
 cd ~/.cache/access-test/playwright
 npm init -y
-npm install playwright
+npm install playwright axe-core
 npx playwright install chromium webkit
 ```
+
+## axe-core for the scan
+
+The [access-test-scan](../../access-test-scan/SKILL.md) skill needs axe-core in the shared runtime.
+
+1. Check for `~/.cache/access-test/playwright/node_modules/axe-core/axe.min.js`.
+2. If it is missing, offer this change in the setup plan. Run it only after the user approves:
+
+   ```sh
+   cd ~/.cache/access-test/playwright && npm install axe-core
+   ```
+
+3. To check it, run `node <scan skill dir>/scripts/axe-snippet.mjs`. It prints a snippet path when it finds axe-core. Then scan the demo start page. The demo gives no violations with the default WCAG rule tags.
 
 The bundled demo server needs Node. Use a Node version supported by the installed Playwright version. Browser launch proves only that the browser opens; complete the demo with pointer and keyboard to verify those methods.

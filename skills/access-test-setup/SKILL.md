@@ -23,6 +23,7 @@ Prepare the platform screen reader and check that the flow tools work before tes
    | Method | Skill | Check |
    | --- | --- | --- |
    | Pointer | `access-test-pointer` | Click controls, enter values, select the checkbox, and finish. |
+   | Scan | `access-test-scan` | Runs with the pointer check; scan each screen state and get result files. |
    | Keyboard | `access-test-keyboard` | Finish with keys alone; check visible focus and control reachability. |
    | VoiceOver | `access-test-voice-over` | Use real VoiceOver; capture labels, checkbox state, and completion output. |
    | NVDA | `access-test-nvda` | Use real NVDA; capture labels, checkbox state, and completion output. |
@@ -30,7 +31,7 @@ Prepare the platform screen reader and check that the flow tools work before tes
 
 7. Make a short exploratory pass with each method. Open and close **Help**. Submit empty fields, try an invalid email, then correct both. Check error identification, retained values, and recovery. Use **Edit details** from review, then finish. With a reader, capture actual error output and focus recovery.
 8. If a method fails, report the failed action and exact error when available. State what dependency or permission appears missing and why; distinguish an observed cause from a guess. Propose a fix. If the fix is a change that the user has not approved, explain it and ask before you make it. Retry the failed check after the fix. If a fix needs user action or cannot be completed, report the remaining blocker. Continue with independent methods when possible.
-9. Give a short readiness report with one row for each flow skill: pointer, keyboard, VoiceOver, NVDA, and Voice Control. Give each a result, evidence or reason, and any next step. Use **ready** or **blocked** for a checked method, **unavailable** for a method that needs another OS, and **not checked** for a method that was out of scope, declined, or stopped. A workaround using another input method does not prove readiness. Browser snapshots and simulations do not prove real reader or speech operation. Keep secrets out of evidence. Stop only the server and test sessions started for this check.
+9. Give a short readiness report with one row for each flow skill: pointer, scan, keyboard, VoiceOver, NVDA, and Voice Control. Give each a result, evidence or reason, and any next step. Use **ready** or **blocked** for a checked method, **unavailable** for a method that needs another OS, and **not checked** for a method that was out of scope, declined, or stopped. A workaround using another input method does not prove readiness. Browser snapshots and simulations do not prove real reader or speech operation. Keep secrets out of evidence. Stop only the server and test sessions started for this check.
 
 Before each stage, briefly explain what will happen and why. Keep the user informed about results and the next step. If the user declines the changes or the live checks, stop and report what was not checked.
 

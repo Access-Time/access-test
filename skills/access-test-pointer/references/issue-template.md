@@ -7,6 +7,7 @@ Start with the result header. Then repeat the issue block for each confirmed iss
 
 - **Setup:** <Browser and version, viewport and size profile, date>
 - **Result:** <Completed / completed with workaround / blocked, with a one-line reason; start a blocked reason with `app:` or `setup:`>
+- **Scan:** <Number of screen states scanned, axe-core version, and scan folder; or `off` or `blocked` with a reason>
 - **Limits:** <Checks not done and why; omit if none>
 
 ### P1 — <Short issue title>

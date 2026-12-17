@@ -24,6 +24,7 @@ Continue to test with people, including people who use assistive technology ever
 | [access-test-scenario](skills/access-test-scenario/SKILL.md) | Clarify the goal one question at a time and prepare the scenario and route. |
 | [access-test-report](skills/access-test-report/SKILL.md) | Gather reports, group issues, merge confirmed duplicates, and write the combined report. |
 | [access-test-pointer](skills/access-test-pointer/SKILL.md) | Complete the scenario with a pointer and normal typing. |
+| [access-test-scan](skills/access-test-scan/SKILL.md) | Run axe-core and contrast checks on each screen state that a flow reaches. |
 | [access-test-keyboard](skills/access-test-keyboard/SKILL.md) | Complete the scenario with keys. Check control keys and focus. |
 | [access-test-voice-control](skills/access-test-voice-control/SKILL.md) | Complete the scenario with real macOS Voice Control. Check spoken commands and dictation. |
 | [access-test-voice-over](skills/access-test-voice-over/SKILL.md) | Test with real VoiceOver on macOS. Check spoken output and recovery. |
@@ -31,6 +32,8 @@ Continue to test with people, including people who use assistive technology ever
 | [access-test-setup](skills/access-test-setup/SKILL.md) | Prepare the platform screen reader, then verify methods on the demo website. |
 
 Every flow first tries to finish with valid data (happy pass). A short exploratory pass on reachable screens then tests required fields, invalid input, correction, and relevant cancel or back actions. Reports present confirmed issues and relevant limits, without negative-check tables or successful-check summaries. Deeper error simulation follows the user's scope and side-effect limits. There is no separate stress skill.
+
+The pointer flow also runs `access-test-scan` on each screen state it reaches. The scan runs axe-core in the same browser session, so it also covers screens behind a login or an earlier step. It then checks the contrast cases that axe cannot decide, and non-text contrast. Automated rules find only part of the possible issues, so the scan does not replace the flow skills.
 
 ## Install and setup
 
@@ -66,6 +69,7 @@ Run files use this layout:
     ├── report.md          # combined report from access-test-report
     └── <method>-<size>/   # one setup folder per flow run, for example keyboard-laptop
         ├── report.md      # flow report
+        ├── scan/          # axe-core result files, when the scan ran
         └── <evidence>
 ```
 
@@ -73,7 +77,7 @@ A user-supplied output folder replaces the goal folder. The umbrella creates the
 
 | Path | Contents |
 | --- | --- |
-| `~/.cache/access-test/playwright` | Shared Playwright runtime |
+| `~/.cache/access-test/playwright` | Shared Playwright runtime and axe-core |
 | `~/.cache/access-test/screen-reader` | Local Guidepup packages, when needed |
 
 ## Reports

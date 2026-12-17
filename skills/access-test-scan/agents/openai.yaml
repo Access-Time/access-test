@@ -1,0 +1,4 @@
+interface:
+  display_name: "Access Test Scan"
+  short_description: "Run axe-core and contrast checks on reached screens"
+  default_prompt: "Use $access-test-scan to scan these screens and report the issues."
