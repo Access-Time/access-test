@@ -1,0 +1,4 @@
+interface:
+  display_name: "Access Test Setup"
+  short_description: "Prepare the platform reader and verify input methods"
+  default_prompt: "Use $access-test-setup to explain the setup plan and ask permission first, then prepare and verify the tools and report readiness or remaining blockers."

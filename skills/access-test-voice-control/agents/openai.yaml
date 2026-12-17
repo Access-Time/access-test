@@ -1,0 +1,4 @@
+interface:
+  display_name: "Access Test Voice Control"
+  short_description: "Test scenarios by speech with negative checks"
+  default_prompt: "Use $access-test-voice-control to test this scenario and report the issues."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Access Test VoiceOver"
+  short_description: "Test VoiceOver happy path, errors, and recovery"
+  default_prompt: "Use $access-test-voice-over to test this scenario and report the issues."

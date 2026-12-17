@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Voice Control test page</title>
+  <style>
+    body { font: 20px/1.5 -apple-system, sans-serif; margin: 40px; }
+    button, input, a { font: inherit; margin: 8px 8px 8px 0; }
+    .card { display: inline-block; padding: 8px 14px; border: 1px solid #999; cursor: pointer; }
+    #log { font: 14px ui-monospace, monospace; white-space: pre; background: #f3f3f3; padding: 12px; margin-top: 24px; min-height: 120px; }
+  </style>
+</head>
+<body>
+  <h1>Voice Control test page</h1>
+  <p>
+    <label for="name">Name</label> <input id="name" autocomplete="off">
+  </p>
+  <p>
+    <button id="continue">Continue</button>
+    <!-- Label not in name: speech users say "Send", but the accessible name is "Submit form" (WCAG 2.5.3). -->
+    <button id="send" aria-label="Submit form">Send</button>
+    <!-- Not a real control: no role, not focusable. -->
+    <span id="card" class="card" onclick="">Open card</span>
+    <a id="pricing" href="#pricing-section">Pricing</a>
+  </p>
+  <p id="pricing-section">Pricing section</p>
+  <div id="log" aria-hidden="true"></div>
+  <script>
+    // vc-check.mjs injects the event logger. This page only shows its events in #log.
+    window.__vcOnEvent = (entry) => {
+      const { at, hit, type, target, ...extra } = entry;
+      document.getElementById("log").textContent += `${type} ${target}${Object.keys(extra).length ? " " + JSON.stringify(extra) : ""}\n`;
+    };
+  </script>
+</body>
+</html>

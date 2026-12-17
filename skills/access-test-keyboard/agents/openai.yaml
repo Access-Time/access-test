@@ -1,0 +1,4 @@
+interface:
+  display_name: "Access Test Keyboard"
+  short_description: "Test keyboard happy path, errors, and recovery"
+  default_prompt: "Use $access-test-keyboard to test this scenario and report the issues."

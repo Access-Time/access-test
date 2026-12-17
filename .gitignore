@@ -1,0 +1,8 @@
+.access-test/
+node_modules/
+test-results/
+results/
+runs/
+.DS_Store
+.claude/
+.agents/

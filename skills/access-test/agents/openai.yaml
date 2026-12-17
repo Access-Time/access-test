@@ -1,0 +1,4 @@
+interface:
+  display_name: "Access Test"
+  short_description: "Run scenarios across input methods and sizes"
+  default_prompt: "Use $access-test to test this scenario and report the issues."

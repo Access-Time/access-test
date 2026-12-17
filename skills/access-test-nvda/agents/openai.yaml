@@ -1,0 +1,4 @@
+interface:
+  display_name: "Access Test NVDA"
+  short_description: "Test NVDA happy path, errors, and recovery"
+  default_prompt: "Use $access-test-nvda to test this scenario and report the issues."

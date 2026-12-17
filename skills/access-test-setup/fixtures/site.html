@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access Test setup demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #172b35; background: #f3f6f7; }
+    main { max-width: 38rem; margin: 3rem auto; padding: 1.5rem; background: white; border: 1px solid #ccd6da; border-radius: .75rem; }
+    h1, h2 { line-height: 1.2; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input:not([type=checkbox]) { display: block; width: 100%; margin-top: .35rem; padding: .65rem; border: 1px solid #667b85; border-radius: .25rem; font: inherit; }
+    input[type=checkbox] { width: 1.25rem; height: 1.25rem; vertical-align: middle; margin-right: .5rem; }
+    button { min-height: 44px; padding: .55rem 1rem; margin: 1rem .5rem 0 0; border: 1px solid #174c61; border-radius: .25rem; font: inherit; cursor: pointer; background: white; color: #174c61; }
+    button[type=submit] { color: white; background: #174c61; }
+    :focus-visible { outline: 3px solid #b14f00; outline-offset: 3px; }
+    [tabindex="-1"]:focus { outline: 3px solid #b14f00; outline-offset: 3px; }
+    .error { color: #a51d20; }
+    dt { font-weight: 600; }
+    dd { margin: 0 0 .75rem; overflow-wrap: anywhere; }
+    dialog { max-width: min(32rem, 90vw); padding: 1.5rem; border: 1px solid #667b85; border-radius: .5rem; }
+    dialog::backdrop { background: #172b3570; }
+    [hidden] { display: none !important; }
+    @media (max-width: 40rem) { main { margin: 1rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Access Test setup demo</h1>
+    <p>Make a demo profile. Nothing is sent or saved. Reload the page to start again.</p>
+    <section id="details" aria-labelledby="details-title">
+      <h2 id="details-title" tabindex="-1">Your details</h2>
+      <form id="details-form" novalidate>
+        <label for="name">Name (required)</label>
+        <input id="name" name="name" autocomplete="off" required>
+        <p id="name-error" class="error" hidden>Enter your name.</p>
+        <label for="email">Email (required)</label>
+        <input id="email" name="email" type="email" autocomplete="off" required>
+        <p id="email-error" class="error" hidden>Enter a valid email address.</p>
+        <label for="updates"><input id="updates" type="checkbox">Send me demo updates</label>
+        <p id="errors" class="error" role="alert"></p>
+        <button type="button" id="help-open">Help</button>
+        <button type="submit">Review profile</button>
+      </form>
+    </section>
+    <section id="review" aria-labelledby="review-title" hidden>
+      <h2 id="review-title" tabindex="-1">Review your profile</h2>
+      <dl>
+        <dt>Name</dt><dd id="review-name"></dd>
+        <dt>Email</dt><dd id="review-email"></dd>
+        <dt>Demo updates</dt><dd id="review-updates"></dd>
+      </dl>
+      <form id="confirm-form">
+        <button type="button" id="edit">Edit details</button>
+        <button type="submit">Confirm profile</button>
+      </form>
+    </section>
+    <section id="done" aria-labelledby="done-title" hidden>
+      <h2 id="done-title" tabindex="-1">Profile complete</h2>
+      <p id="result" role="status"></p>
+      <button type="button" id="reset">Start again</button>
+    </section>
+    <dialog id="help" aria-labelledby="help-title">
+      <h2 id="help-title">Demo help</h2>
+      <p>Enter a name and email, review your details, then confirm your profile. Demo updates are optional.</p>
+      <form method="dialog"><button>Close help</button></form>
+    </dialog>
+  </main>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const form = byId('details-form');
+    const fields = [byId('name'), byId('email')];
+    const clearError = (field) => {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+      byId(`${field.id}-error`).hidden = true;
+    };
+    const show = (id) => {
+      for (const section of document.querySelectorAll('main > section')) section.hidden = section.id !== id;
+      byId(`${id}-title`).focus();
+    };
+    byId('help-open').addEventListener('click', () => byId('help').showModal());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const invalid = fields.filter((field) => !field.value.trim() || !field.validity.valid);
+      for (const field of fields) {
+        clearError(field);
+        if (invalid.includes(field)) {
+          field.setAttribute('aria-invalid', 'true');
+          field.setAttribute('aria-describedby', `${field.id}-error`);
+          byId(`${field.id}-error`).hidden = false;
+        }
+      }
+      byId('errors').textContent = invalid.length ? 'Check the marked fields before continuing.' : '';
+      if (invalid.length) { invalid[0].focus(); return; }
+      byId('review-name').textContent = byId('name').value;
+      byId('review-email').textContent = byId('email').value;
+      byId('review-updates').textContent = byId('updates').checked ? 'Yes' : 'No';
+      show('review');
+    });
+    byId('edit').addEventListener('click', () => show('details'));
+    byId('confirm-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      show('done');
+      byId('result').textContent = `Thanks, ${byId('name').value}. Your demo profile is complete.`;
+    });
+    byId('reset').addEventListener('click', () => {
+      form.reset();
+      fields.forEach(clearError);
+      byId('errors').textContent = '';
+      byId('result').textContent = '';
+      for (const id of ['review-name', 'review-email', 'review-updates']) byId(id).textContent = '';
+      show('details');
+    });
+  </script>
+</body>
+</html>

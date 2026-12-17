@@ -1,0 +1,4 @@
+interface:
+  display_name: "Access Test Scenario"
+  short_description: "Clarify the goal and prepare the test scenario"
+  default_prompt: "Use $access-test-scenario to prepare a clear scenario for this goal."

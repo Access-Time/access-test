@@ -1,0 +1,4 @@
+interface:
+  display_name: "Access Test Pointer"
+  short_description: "Test pointer happy path, errors, and recovery"
+  default_prompt: "Use $access-test-pointer to test this scenario and report the issues."

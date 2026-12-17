@@ -1,0 +1,4 @@
+interface:
+  display_name: "Access Test Report"
+  short_description: "Gather reports, merge duplicates, and summarize issues"
+  default_prompt: "Use $access-test-report to consolidate these test reports and evidence."
