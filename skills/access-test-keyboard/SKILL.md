@@ -16,6 +16,6 @@ Use Playwright to test the user's goal with the keyboard. Try the happy path fir
 
 For a page walk, check the relevant controls in order. For a focused fix, reproduce the failure before the change and repeat the same keys afterward.
 
-Capture a screenshot when it helps show an issue. Keep secrets out of evidence. If browser tools or test data are unavailable, report the limit; do not claim an app failure.
+Capture a screenshot when it helps show an issue, and link it in that issue. Write evidence and helper files only in the setup folder. Do not change or delete files outside it; other runs can share the scratchpad. Keep secrets out of evidence. If browser tools or test data are unavailable, report the limit; do not claim an app failure.
 
 **Done when** the happy path and a short exploratory pass are attempted, blockers and pointer recoveries are recorded, and the short report is delivered.
