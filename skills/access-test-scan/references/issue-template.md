@@ -1,6 +1,6 @@
 # Issue template
 
-A flow adds scan issues to its own report with this issue block, numbered S1, S2, and so on. A direct scan starts with the result header. Keep it short. Omit WCAG or evidence when neither can be established. Save evidence files in the setup folder. Link each file with a Markdown link relative to the setup folder, for example `[Focus lost](03-focus-lost.png)`. Do not give a bare file name.
+A flow adds scan issues to its own report with this issue block, numbered S1, S2, and so on. A direct scan starts with the result header. Keep it short. Omit WCAG or evidence when neither can be established. Save evidence files in the setup folder, or in the output folder in a direct run. Link each file with a Markdown link relative to that folder, for example `[Focus lost](03-focus-lost.png)`. Do not give a bare file name.
 
 ```markdown
 ## Scan result

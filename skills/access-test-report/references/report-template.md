@@ -40,6 +40,6 @@ Keep sections brief. Omit empty optional fields. List confirmed defects and mate
 <Priority fixes and focused retests supported by the findings.>
 ```
 
-Use paths relative to the goal folder for all links and images. Name each image by what it shows, not by its file name.
+Use paths relative to the report file for all links and images. For `<goal folder>/report.md`, that is the goal folder. Name each image by what it shows, not by its file name.
 
 If no issues were found, say so only for the tested scope. Do not interpret a missing report or a skipped layer as a clean result.
