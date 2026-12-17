@@ -16,6 +16,6 @@ Use Playwright to test the user's goal with a pointer and normal typing. Try the
 
 For a focused fix, reproduce the failure before the change and repeat the same actions afterward.
 
-Capture a screenshot when it helps show an issue. Keep secrets out of evidence. If browser tools or test data are unavailable, report the limit; do not claim an app failure.
+Capture a screenshot when it helps show an issue, and link it in that issue. Write evidence and helper files only in the setup folder, or in the output folder in a direct run. Run browser tools from that folder, because some tools write helper files to the current folder. Do not change or delete files outside it; other runs can use the same goal folder. Keep secrets out of evidence. If browser tools or test data are unavailable, report the limit; do not claim an app failure.
 
 **Done when** the happy path and a short exploratory pass are attempted, reached screen states are scanned or the scan limit is recorded, blockers and recovery actions are recorded, and the short report is delivered.

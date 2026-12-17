@@ -1,6 +1,6 @@
 # Issue template
 
-Start with the result header. Then repeat the issue block for each confirmed issue. Keep it short. Omit optional fields when not established.
+Start with the result header. Then repeat the issue block for each confirmed issue. Keep it short. Omit optional fields when not established. Save evidence files in the setup folder, or in the output folder in a direct run. Link each file with a Markdown link relative to that folder, for example `[Focus lost](03-focus-lost.png)`. Do not give a bare file name.
 
 ```markdown
 ## Voice Control result
@@ -18,5 +18,5 @@ Start with the result header. Then repeat the issue block for each confirmed iss
 - **Recognition:** <Available speech or counter evidence; omit if unavailable>
 - **Recovery:** <Numbers/grid workaround or pointer/keyboard action, and whether speech testing resumed>
 - **WCAG:** <Confirmed criterion and level, when established>
-- **Evidence:** <Observation, screenshot, or recording link>
+- **Evidence:** <Screenshot or recording links, or a brief observation when no file was saved>
 ```

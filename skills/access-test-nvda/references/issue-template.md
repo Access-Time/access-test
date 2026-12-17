@@ -1,6 +1,6 @@
 # Issue template
 
-Start with the result header. Then repeat the issue block for each confirmed issue. Keep it short. Omit WCAG when not established. Include Recovery whenever pointer input was needed.
+Start with the result header. Then repeat the issue block for each confirmed issue. Keep it short. Omit WCAG when not established. Include Recovery whenever pointer input was needed. Save evidence files in the setup folder, or in the output folder in a direct run. Link each file with a Markdown link relative to that folder, for example `[Focus lost](03-focus-lost.png)`. Do not give a bare file name.
 
 ```markdown
 ## NVDA result
@@ -18,5 +18,5 @@ Start with the result header. Then repeat the issue block for each confirmed iss
 - **Heard:** <Exact captured reader output, or no announcement observed during a stated observation period>
 - **Recovery:** <Reader recovery tried, pointer action needed, and whether reader testing could resume; omit if not needed>
 - **WCAG:** <Criterion and level, when confirmed>
-- **Evidence:** <Speech log, recording, or screenshot link; state missing evidence>
+- **Evidence:** <Speech log, recording, or screenshot links; state missing evidence>
 ```
